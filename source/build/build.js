@@ -8,10 +8,10 @@ const SRC = path.join(__dirname, '..', 'src');
 const story = parse(path.join(SRC, 'story'));
 let html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 const must = (a, b) => { if (!html.includes(a)) throw new Error('missing ' + a); html = html.replace(a, () => b); };
-const files = ['js/i18n.js', 'js/art.js', 'js/book.js', 'js/app.js'];
+const files = ['js/i18n.js', 'js/art.js', 'js/book.js', 'js/scenes.js', 'js/maruko.js', 'js/opening.js', 'js/app.js'];
 const srcJs = files.map(f => fs.readFileSync(path.join(SRC, f), 'utf8'));
 const storyJs = 'window.STORY = ' + JSON.stringify(story) + ';';
-const js = [srcJs[0], srcJs[1], storyJs, srcJs[2], srcJs[3]].map(s => `<script>\n${s.replace(/<\/script/gi, '<\\/script')}\n</script>`).join('\n');
+const js = [srcJs[0], srcJs[1], storyJs, ...srcJs.slice(2)].map(s => `<script>\n${s.replace(/<\/script/gi, '<\\/script')}\n</script>`).join('\n');
 // 일본어 글자 모으기 (가나·한자·전각 문장부호)
 const text = JSON.stringify(story) + srcJs.join('') + html;
 const used = new Set([...text].filter(c => /[　-ヿ一-鿿！-～…〜]/.test(c)));

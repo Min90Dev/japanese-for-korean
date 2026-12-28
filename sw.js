@@ -1,6 +1,6 @@
 // 오프라인용 서비스 워커. 이 게임 파일만 저장하고, 다른 캐시는 건드리지 않습니다.
 const PREFIX = 'jamahou-';
-const CACHE = PREFIX + 'c265476e9d';
+const CACHE = PREFIX + 'eb02ab9f38';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

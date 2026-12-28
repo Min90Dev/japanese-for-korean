@@ -107,6 +107,37 @@ button{font:inherit;cursor:pointer;border:0}
 .heartpop{position:fixed;pointer-events:none;font-size:30px;z-index:60;animation:pop 1s forwards}
 @keyframes pop{from{transform:translateY(0) scale(.5);opacity:1}to{transform:translateY(-120px) scale(1.4);opacity:0}}
 @media (orientation:landscape) and (min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr}.pn.w{grid-column:span 2}.wrap{max-width:860px}}
+/* 오프닝 */
+#opening{position:fixed;inset:0;z-index:90;background:#000;overflow:hidden;animation:opin .5s;cursor:pointer}
+#opening.out{animation:opout .4s forwards;pointer-events:none}
+@keyframes opin{from{opacity:0}}@keyframes opout{to{opacity:0}}
+.op-stage{position:absolute;inset:0}
+.op-pic{position:absolute;inset:0;animation-timing-function:linear;animation-fill-mode:both}
+.op-pic svg{width:100%;height:100%;display:block}
+.fx-zoom{animation-name:opzoom}.fx-panL{animation-name:oppanL}.fx-panR{animation-name:oppanR}.fx-shake{animation-name:opshake}.fx-fade{animation-name:opfade}
+@keyframes opzoom{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes oppanL{from{transform:scale(1.15) translateX(5%)}to{transform:scale(1.15) translateX(-5%)}}
+@keyframes oppanR{from{transform:scale(1.15) translateX(-5%)}to{transform:scale(1.15) translateX(5%)}}
+@keyframes opshake{0%,100%{transform:scale(1.08)}10%,30%,50%{transform:scale(1.08) translate(-8px,4px)}20%,40%{transform:scale(1.08) translate(8px,-4px)}60%{transform:scale(1.12)}}
+@keyframes opfade{from{opacity:0;transform:scale(1.1)}30%{opacity:1}to{transform:scale(1)}}
+.op-title{position:absolute;top:14%;left:10px;right:10px;text-align:center;color:#fff;font-size:2.1em;font-weight:900;line-height:1.25;text-shadow:0 4px 0 #c0306a,0 0 24px #ffd36b;animation:optitle 1.2s both}
+.op-title small{display:block;font-size:.4em;font-weight:700;margin-top:8px;text-shadow:0 2px 4px #000}
+@keyframes optitle{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}
+.op-sub{position:absolute;left:12px;right:12px;bottom:44px;text-align:center;animation:opsub .7s .3s both;max-width:620px;margin:0 auto}
+@keyframes opsub{from{opacity:0;transform:translateY(16px)}}
+.op-line{display:inline-block;background:#fff;color:#2a1a2e;border:3px solid #2a1a2e;border-radius:16px;padding:8px 14px;font-size:1.35em;font-weight:800;box-shadow:3px 3px 0 #0006;margin-bottom:6px}
+.op-line rt{font-size:.5em;color:#8a4ab0}
+.op-tr{color:#fff;font-weight:700;text-shadow:0 2px 3px #000,0 0 8px #000}
+.op-cap{margin-top:8px;color:#fff;background:#000a;border-radius:10px;padding:8px 12px;font-size:.95em;line-height:1.5}
+.op-bar{position:absolute;top:10px;left:12px;right:130px;display:flex;gap:4px}
+.op-bar i{flex:1;height:4px;border-radius:2px;background:#fff4;position:relative;overflow:hidden}
+.op-bar i.d{background:#fff}
+.op-bar i.c::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:opbar linear both;animation-duration:inherit}
+@keyframes opbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#opening .mk-fly{top:48px}
+.op-skip{position:absolute;top:4px;right:8px;z-index:8;background:#fff3;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700}
+.op-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff9;font-size:.8em}
+.op-line{font-family:"Jamahou JP",sans-serif}
 </style>
 </head>
 <body>
@@ -118,6 +149,7 @@ button{font:inherit;cursor:pointer;border:0}
   <button class="big" id="bCont"></button>
   <div class="row"><button class="big" id="bCh"></button><button class="big" id="bAlbum"></button></div>
   <div class="row"><button class="big" id="bVocab"></button><button class="big" id="bSet"></button></div>
+  <button class="big" id="bOp"></button>
   <div class="note" id="tNote"></div>
 </div></div>
 <div id="reader" class="scr">

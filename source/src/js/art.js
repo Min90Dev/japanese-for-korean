@@ -197,5 +197,5 @@
     }
     return s + '</svg>';
   }
-  window.ART = { C, panel, person };
+  window.ART = { C, panel, person, BG };
 })();

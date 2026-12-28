@@ -5,7 +5,7 @@
 **게임 열기:** https://min90dev.github.io/japanese-for-korean/
 **안드로이드 APK:** [jamahou.apk](jamahou.apk)
 
-<img src="screens/title.png" width="240" alt="첫 화면"> <img src="screens/page.png" width="240" alt="만화 쪽"> <img src="screens/ending.png" width="240" alt="결말">
+<img src="screens/opening.png" width="240" alt="오프닝"> <img src="screens/title.png" width="240" alt="첫 화면"> <img src="screens/page.png" width="240" alt="만화 쪽"> <img src="screens/ending.png" width="240" alt="결말">
 
 ## 이렇게 배워요
 
@@ -22,6 +22,7 @@
 - 결말 앨범(못 본 결말의 힌트), 단어장, 챕터 다시 하기.
 - 일본어 읽어 주기(기기에 일본어 음성이 있을 때).
 - 인터넷 없이 동작해요.
+- 처음 실행하면 약 30초 오프닝이 나와요. 안내 요정 마루코짱이 노는 법을 알려 줘요. 건너뛸 수 있고, 처음 화면이나 메뉴의 '오프닝 보기'로 다시 볼 수 있어요.
 
 인물, 이야기, 그림은 모두 새로 만든 창작이에요. 등장인물은 모두 성인이고, 밝은 코미디 로맨스예요.
 
@@ -36,6 +37,7 @@
 ## 알려 둘 점
 
 - 일본어 문장은 Claude(AI)가 쓴 것으로, 원어민 검수 전이에요. 어색한 표현을 찾으면 Issue로 알려 주세요.
+- 버전 1.1(2026-12-29): 오프닝과 마루코짱을 넣었어요. 예전 버전 위에 그대로 설치하면 되고, 진행 기록은 남아요.
 - 실제 안드로이드 기기에서는 아직 시험하지 못했어요(헤드리스 브라우저에서 처음부터 결말까지 자동으로 플레이해 검사).
 
 ## 폴더

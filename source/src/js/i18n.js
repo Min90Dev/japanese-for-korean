@@ -1,5 +1,6 @@
 // 화면 문구 (한국어)
 window.UI = {
+  opening: '오프닝 보기', skip: '건너뛰기 ▶▶', tapNext: '화면을 누르면 다음 장면',
   title: '말은 몰라도 마법은 통해!', sub: '썸통 번외 · 일본어 이세계 마법소녀 만화 게임',
   name: '주인공 이름', newGame: '처음부터', cont: '이어하기', chapters: '챕터 선택', album: '엔딩 앨범', vocab: '단어장', settings: '설정', back: '돌아가기',
   quizQ: '이 일본어는 무슨 뜻일까?', replyQ: '뭐라고 대답할까?', right: '정답!', wrong: '아니야, 다시 생각해 보자', hint: '힌트',

@@ -8,7 +8,7 @@
   let meta = load(MKEY) || { endings: {}, vocab: {}, snaps: {}, set: { fs: 16, rate: 0.9, furi: 1 }, seen: {} };
   if (meta.set.furi == null) meta.set.furi = 1;
   function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); localStorage.setItem(MKEY, JSON.stringify(meta)); } catch (e) {} }
+  function save() { try { if (st) localStorage.setItem(KEY, JSON.stringify(st)); localStorage.setItem(MKEY, JSON.stringify(meta)); } catch (e) {} }
   const t = k => UI[k] != null ? UI[k] : k;
   // 이름 + 조사: {N은} {N이} {N을} {N과} {N아} {N이에요} {N이랑}
   function hasBat(w) { const c = w.charCodeAt(w.length - 1); if (c < 0xac00 || c > 0xd7a3) return false; return (c - 0xac00) % 28 !== 0; }
@@ -55,7 +55,7 @@
     $('#bCh').textContent = t('chapters');
     $('#bAlbum').textContent = `${t('album')} ${Object.keys(meta.endings).filter(k => B.pages[k]).length}/${B.endList.length}`;
     $('#bVocab').textContent = `${t('vocab')} ${Object.keys(meta.vocab).length}`;
-    $('#bSet').textContent = t('settings');
+    $('#bSet').textContent = t('settings'); $('#bOp').textContent = '🎬 ' + t('opening');
     $('#tNote').textContent = t('credits');
     show('title');
   }
@@ -296,13 +296,25 @@
   function readerMenu() {
     const box = $('#mBox');
     box.innerHTML = `<h3>${t('menu')}</h3><div style="margin-bottom:10px">${h(st.name)} · ${stats()}</div>` +
-      `<button class="big" id="mTitle" style="box-shadow:none;background:#f1e8f8">${t('toTitle')}</button><button class="big" id="mVocab" style="box-shadow:none;background:#f1e8f8">${t('vocab')}</button><button class="big" id="mSet" style="box-shadow:none;background:#f1e8f8">${t('settings')}</button><button class="big pink" id="mClose">${t('close')}</button>`;
+      `<button class="big" id="mTitle" style="box-shadow:none;background:#f1e8f8">${t('toTitle')}</button><button class="big" id="mOp" style="box-shadow:none;background:#f1e8f8">🎬 ${t('opening')}</button><button class="big" id="mVocab" style="box-shadow:none;background:#f1e8f8">${t('vocab')}</button><button class="big" id="mSet" style="box-shadow:none;background:#f1e8f8">${t('settings')}</button><button class="big pink" id="mClose">${t('close')}</button>`;
     $('#modal').classList.add('on');
     $('#mTitle').onclick = () => { closeModal(); titleScreen(); };
+    $('#mOp').onclick = () => { closeModal(); playOpening(() => {}); };
     $('#mVocab').onclick = () => { closeModal(); vocab(); };
     $('#mSet').onclick = () => settings();
     $('#mClose').onclick = closeModal;
   }
+  // ===== 오프닝 (opening.js) =====
+  function hush() { try { if (window.speechSynthesis) speechSynthesis.cancel(); if (window.Android && Android.ttsState && Android.ttsState() === 1) Android.speak(' ', 1); } catch (e) {} }
+  function playOpening(after) {
+    const sp = s => (s.line || '').split('|');
+    window.OP.play({
+      line: s => s.line ? { main: `<span class="ja">${ja(sp(s)[0])}</span>`, tr: sub(sp(s)[1] || '') } : {},
+      mk: s => s.mk ? { mk: s.mk, mkPos: s.mkPos, mkSay: sub(s.mkSay || ''), mkJp: s.mkJp } : null, ja,
+      cap: s => s.cap ? sub(s.cap) : '', say: s => s.line ? speakText(sp(s)[0]) : (s.mkJp ? speakText(s.mkJp) : ''), tts: x => tts(x, true), hush, t
+    }, after);
+  }
+  function firstOpening() { if (!meta.opSeen && window.OP && window.OP.scenes.length) { meta.opSeen = 1; save(); playOpening(() => {}); } }
   function closeModal() { $('#modal').classList.remove('on'); }
   function applySet() { document.documentElement.style.setProperty('--fs', meta.set.fs + 'px'); }
   // ===== 시작 =====
@@ -311,8 +323,10 @@
   $('#bAlbum').onclick = album; $('#bVocab').onclick = vocab; $('#bSet').onclick = settings; $('#bCh').onclick = chapters;
   $('#lBack').onclick = () => { if (st && listScreen.fromReader) { listScreen.fromReader = false; render(); } else titleScreen(); };
   $('#rMenu').onclick = readerMenu;
+  $('#bOp').onclick = () => playOpening(() => titleScreen());
   $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
   window.__back = () => {
+    if (window.OP && window.OP.on()) return window.OP.stop();
     if ($('#modal').classList.contains('on')) return closeModal();
     if ($('#listScr').classList.contains('on')) return $('#lBack').onclick();
     if ($('#reader').classList.contains('on')) return titleScreen();
@@ -320,6 +334,7 @@
   };
   applySet();
   titleScreen();
+  firstOpening();
   // 테스트용 손잡이
-  window.__G = { get st() { return st; }, set st(v) { st = v; }, meta: () => meta, titleScreen, render, goPage, next, choose, startNew, album, vocab, chapters, settings, applyFx, resolveEnding, newState };
+  window.__G = { playOpening, get st() { return st; }, set st(v) { st = v; }, meta: () => meta, titleScreen, render, goPage, next, choose, startNew, album, vocab, chapters, settings, applyFx, resolveEnding, newState };
 })();

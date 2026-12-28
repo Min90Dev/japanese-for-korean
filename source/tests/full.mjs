@@ -2,6 +2,7 @@
 import { open, shot, sleep, errors, net, b, ROOT } from './lib.mjs';
 const pg = await open(ROOT + '/dist/' + (process.argv[2] || 'jamahou.html'));
 await sleep(300);
+await pg.evaluate(() => window.OP && window.OP.stop()); await sleep(450); // 첫 실행 오프닝 닫기
 await shot(pg, 'f-title', true);
 // 첫 화면에서 이름을 넣고 '처음부터' 버튼으로 시작
 await pg.fill('#tName', '지민'); await pg.click('#bNew'); await sleep(200);
