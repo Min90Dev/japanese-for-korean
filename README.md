@@ -53,6 +53,24 @@
 
 웹 링크는 이 저장소의 GitHub Pages를 켠 뒤에 열려요.
 
+### 아이폰에서 하기 (홈 화면 앱)
+
+아이폰용은 앱스토어 없이 사파리에서 홈 화면에 추가해 앱처럼 쓰는 방식이에요. 한 번 연 뒤에는 인터넷 없이도 돼요.
+
+- 고르는 화면: https://min90dev.github.io/japanese-for-korean/hub/web/
+- 통해 모음집 1: https://min90dev.github.io/japanese-for-korean/hub/web/hub1/
+- 통해 모음집 2: https://min90dev.github.io/japanese-for-korean/hub/web/hub2/
+
+1. 위 링크를 **사파리**로 열어요.
+2. 아래쪽 **공유** 버튼(네모에 위쪽 화살표)을 눌러요.
+3. **홈 화면에 추가** → **추가**.
+4. 홈 화면 아이콘으로 한 번 열면, 그다음부터는 비행기 모드에서도 열려요.
+
+- 홈 화면 앱의 진행 기록은 사파리 탭과 따로 저장돼요.
+- 일본어 읽어주기는 아이폰의 일본어 목소리를 써요. 소리가 안 나면 무음 모드와 볼륨을 확인해 주세요.
+- 위 링크는 GitHub Pages를 켠 뒤에 열려요.
+- 앱스토어·TestFlight용 아이폰 앱 프로젝트는 [hub/ios-app/](hub/ios-app/README.md)에 있어요. 설치하려면 Apple 개발자 서명이 필요해요.
+
 ## 폴더
 
 - `index.html` 게임 전체(한 파일), `sw.js`·`manifest.webmanifest` 오프라인 웹앱용
@@ -60,7 +78,7 @@
 - `source/` 만드는 데 쓴 이야기 글, 코드, 검사 스크립트 (서명 키는 들어 있지 않아요)
 - `licenses/` 글꼴 라이선스
 - `series/` 일본어 시리즈 10편 (편마다 `dist/` APK·HTML, `source/`, 기록·인계 문서)
-- `hub/` 묶음 앱 시제품 두 개 (`dist/` APK·HTML, `source/`)
+- `hub/` 묶음 앱 시제품 두 개 (`dist/` APK·HTML, `web/` 아이폰 홈 화면 앱, `ios-app/` 앱스토어용 아이폰 앱 프로젝트, `source/`)
 
 ## 라이선스
 

@@ -1,0 +1,8 @@
+node_modules/
+www/
+ios/
+build/
+web-shots/
+capacitor.config.json
+hub-version.json
+*.ipa

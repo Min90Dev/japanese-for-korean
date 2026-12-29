@@ -1,0 +1,70 @@
+# 묶음 앱(통해 모음집 1·2) 아이폰 버전
+# 1) webkit-test: 사파리와 같은 WebKit 엔진 + 아이폰 15 화면으로 hub/web 홈 화면 앱 검사 (오프라인·저장·읽어주기·뒤로 가기)
+# 2) ios-build: Capacitor로 아이폰 앱을 만들고 서명 없는 IPA를 만듦. 아이폰에 설치하려면 Apple 개발자 서명이 따로 필요함.
+name: hub-ios
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hub/web/**'
+      - 'hub/ios-app/**'
+      - 'hub/source/tests/web.mjs'
+      - '.github/workflows/hub-ios.yml'
+permissions:
+  contents: read
+jobs:
+  webkit-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hub/ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: BROWSER=webkit PLAYWRIGHT=$PWD/node_modules/playwright/index.mjs node ../source/tests/web.mjs ../web web-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: webkit-screens
+          path: hub/ios-app/web-shots
+  ios-build:
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        hub: [hub1, hub2]
+    defaults:
+      run:
+        working-directory: hub/ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: xcodebuild -version
+      - run: node scripts/prepare.mjs ${{ matrix.hub }}
+      - run: npx cap add ios --packagemanager SPM
+      - name: 앱 아이콘
+        run: cp "$(node -p "require('./hub-version.json').icon")" ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - run: npx cap sync ios
+      - name: 서명 없이 빌드
+        run: |
+          MV=$(node -p "require('./hub-version.json').marketing"); BN=$(node -p "require('./hub-version.json').build")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION=$MV CURRENT_PROJECT_VERSION=$BN \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: IPA 묶기 (서명 없음)
+        run: |
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry tonghae-${{ matrix.hub }}-unsigned.ipa Payload && ls -la *.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tonghae-${{ matrix.hub }}-ios-unsigned
+          path: hub/ios-app/tonghae-${{ matrix.hub }}-unsigned.ipa

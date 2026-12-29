@@ -1,0 +1,19 @@
+{
+  "name": "tonghae-hub-ios",
+  "private": true,
+  "version": "0.3.0",
+  "description": "통해 모음집 1·2 아이폰 앱(Capacitor) 껍데기와 웹 앱 검사",
+  "type": "module",
+  "scripts": {
+    "prepare-hub": "node scripts/prepare.mjs",
+    "test:webkit": "node ../source/tests/web.mjs ../web web-shots"
+  },
+  "dependencies": {
+    "@capacitor/cli": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -87,3 +87,18 @@ node tests/maruko.mjs hub1        # 각 편 오프닝에 마루코짱
 - 3~10편 dist HTML(1.2, 한국어 고백 결말 수정)을 `source/games/`에 다시 복사 → `extract.mjs` → `build.mjs all` → APK 둘. 1·2편은 그대로. 같은 키·패키지·모음집 저장 키.
 - 검사: `tests/hub.mjs hub1`·`hub2` ALL PASS, `tests/maruko.mjs hub1`·`hub2` 10편 모두 마루코짱 통과, 스크립트 오류 0, 외부 요청 0. APK 서명(v2) 같은 인증서, APK 안 HTML = dist HTML. 실제 기기 시험은 아직.
 - 공개: 저장소 `hub/`에 APK·HTML·소스(키 제외)·이 문서.
+
+## 아이폰 버전 (2026-12-29 KST)
+
+APK는 그대로(0.3, versionCode 3). 같은 모음집 HTML에 아이폰용 부분만 더한 **홈 화면 웹 앱(PWA)** 과 **앱스토어용 Capacitor 프로젝트**를 만들었음.
+
+- `source/build/web.mjs` → `web/` (저장소에서는 `hub/web/`): `index.html`(두 모음집 고르기 + 설치 안내), `hub1/`·`hub2/`마다 `index.html`, `manifest.webmanifest`, `sw.js`, 아이콘(180·192·512·maskable 512·1024).
+  - 더하는 것: 매니페스트·apple 메타·아이콘 링크, CSP에 `manifest-src`·`worker-src 'self'`·`img-src 'self'`, `src/web/web.css`(노치·홈 막대 safe-area 여백, 글씨 자동 확대·튕김·두 번 탭 확대 막기), `src/web/web-parent.js`(서비스 워커 등록, 저장 보존 요청, 사파리 뒤로 가기 때 이야기·창만 닫고 모음집에 남기, 사파리에서 처음 열면 "홈 화면에 추가" 안내), `src/web/web-game.js`(편 iframe 안에 넣는 읽어주기 다리).
+  - 읽어주기 다리: 편 엔진은 `window.Android`가 있으면 그것을 먼저 쓰므로, speechSynthesis로 같은 모양(`ttsState`, `speak`, `exit`)을 만들어 줌. 사파리가 목소리 목록을 늦게 주는 문제(목록이 비면 lang만 정해 읽음)와 cancel 바로 뒤 speak를 버리는 문제(읽는 중일 때만 멈추고 80ms 뒤 읽음)를 피함. 편 코드는 손대지 않음. 이 파일은 `String.replace`의 바꿀 문자열로 들어가므로 달러 기호 금지(빌드가 막음).
+  - 모음집 쪽 연결은 hub.js의 `const inject = ...` 한 줄 뒤에 `+ (window.WEB_GAME_INJECT || '')`를 붙이는 문자열 바꾸기. 그 줄이 바뀌면 빌드가 멈추게 해 둠.
+  - 서비스 워커: 캐시 이름 `tonghae-hub1-web-<해시>` / `tonghae-hub2-web-<해시>`, 자기 접두사 캐시만 지움(같은 주소의 `jamahou-` 등은 안 건드림). 파일 내용이 바뀌면 해시가 바뀌어 다음 실행 때 새 버전.
+  - 저장 키는 APK와 같음(`ssumtong-hub1/2.v1`, 각 편 원래 키). 아이폰 홈 화면 앱은 사파리 탭과 저장이 따로임.
+- `source/tests/web.mjs <web폴더>`: localhost에 띄워 서비스 워커·오프라인 다시 열기·저장 유지·오프라인 편 열기·읽어주기 다리(편의 🔊 버튼 포함)·입력칸 16px 이상·뒤로 가기·safe-area·오류 0·바깥 요청 0. `BROWSER=webkit`(아이폰 15) 또는 `chromium`.
+- `ios-app/`: Capacitor 8.7.2. `scripts/prepare.mjs <hub>`가 `../web/<hub>`를 `www/`로 복사하고 설정을 만듦. 자세한 건 `ios-app/README.md`.
+- `.github/workflows/hub-ios.yml`: WebKit 검사 + 서명 없는 IPA 두 개(결과물로만, 릴리스 없음).
+- 다시 만들기: `node build/build.mjs all` 뒤 `node build/web.mjs`, 그리고 `web/`을 저장소 `hub/web/`에 복사.
