@@ -1,0 +1,122 @@
+{
+  "stories": {
+    "01": {
+      "short": "에도 찻집",
+      "outfit": "kimono",
+      "outfitName": "기모노",
+      "hand": "🍵",
+      "handName": "찻잔"
+    },
+    "02": {
+      "short": "요괴 온천 료칸",
+      "outfit": "yukata",
+      "outfitName": "유카타",
+      "hand": "🏮",
+      "handName": "초롱"
+    },
+    "03": {
+      "short": "대학 추리 동아리",
+      "outfit": "detective",
+      "outfitName": "탐정 코트",
+      "hand": "🔍",
+      "handName": "돋보기"
+    },
+    "04": {
+      "short": "우주 정거장",
+      "outfit": "space",
+      "outfitName": "우주복",
+      "hand": "🚀",
+      "handName": "작은 로켓"
+    },
+    "05": {
+      "short": "오사카 요리 대결",
+      "outfit": "chef",
+      "outfitName": "요리사복",
+      "hand": "🍳",
+      "handName": "프라이팬"
+    },
+    "06": {
+      "short": "연예기획사 매니저",
+      "outfit": "suit",
+      "outfitName": "매니저 정장",
+      "hand": "🎤",
+      "handName": "마이크"
+    },
+    "07": {
+      "short": "던전 용사 파티",
+      "outfit": "hero",
+      "outfitName": "용사 망토",
+      "hand": "🗡️",
+      "handName": "검"
+    },
+    "08": {
+      "short": "신들의 신사",
+      "outfit": "shrine",
+      "outfitName": "신사 옷",
+      "hand": "🎐",
+      "handName": "풍경"
+    },
+    "09": {
+      "short": "고양이 섬",
+      "outfit": "cathood",
+      "outfitName": "고양이 후드",
+      "hand": "🐟",
+      "handName": "물고기"
+    },
+    "10": {
+      "short": "철도 여행",
+      "outfit": "conductor",
+      "outfitName": "차장 제복",
+      "hand": "🚂",
+      "handName": "기차"
+    }
+  },
+  "hubs": [
+    {
+      "id": "hub1",
+      "label": "말은 몰라도 통해! 모음집 1",
+      "appLabel": "통해 모음집 1",
+      "key": "ssumtong-hub1",
+      "pkg": "net.ssumtong.hub.one",
+      "alias": "hubone",
+      "file": "tonghae-hub1",
+      "games": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "free": [
+        "01",
+        "02"
+      ],
+      "versionCode": 3,
+      "versionName": "0.3-proto",
+      "color": "#ff6f91"
+    },
+    {
+      "id": "hub2",
+      "label": "말은 몰라도 통해! 모음집 2",
+      "appLabel": "통해 모음집 2",
+      "key": "ssumtong-hub2",
+      "pkg": "net.ssumtong.hub.two",
+      "alias": "hubtwo",
+      "file": "tonghae-hub2",
+      "games": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "free": [
+        "09",
+        "10"
+      ],
+      "versionCode": 3,
+      "versionName": "0.3-proto",
+      "color": "#5a8fd8"
+    }
+  ]
+}

@@ -65,7 +65,7 @@
     return 'E_' + R + list[Math.floor(r('end' + key) * list.length) % list.length];
   };
   B.routeEnd = {
-    'A,k,hi': [2, 2], 'A,l,hi': [3, 2], 'A,r,hi': [4], 'A,k,lo': [5], 'A,l,lo': [6], 'A,r,lo': [7],
+    'A,k,hi': [2, 2], 'A,l,hi': [3], 'A,r,hi': [4], 'A,k,lo': [5], 'A,l,lo': [6], 'A,r,lo': [7],
     'B,k,hi': [8, 2], 'B,l,hi': [9, 3], 'B,r,hi': [4, 10], 'B,k,lo': [10, 5], 'B,l,lo': [11, 6], 'B,r,lo': [7, 11],
   };
 })();

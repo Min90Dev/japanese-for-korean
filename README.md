@@ -37,8 +37,21 @@
 ## 알려 둘 점
 
 - 일본어 문장은 Claude(AI)가 쓴 것으로, 원어민 검수 전이에요. 어색한 표현을 찾으면 Issue로 알려 주세요.
-- 버전 1.1(2026-12-29): 오프닝과 마루코짱을 넣었어요. 예전 버전 위에 그대로 설치하면 되고, 진행 기록은 남아요.
+- 버전 1.1(2026-12-29): 오프닝과 마루코짱을 넣었어요.
+- 버전 1.2(2026-12-29): 한국어로 고백했는데 일본어 고백 결말이 나오던 문제를 고쳤어요. 예전 버전 위에 그대로 설치하면 되고, 진행 기록은 남아요.
 - 실제 안드로이드 기기에서는 아직 시험하지 못했어요(헤드리스 브라우저에서 처음부터 결말까지 자동으로 플레이해 검사).
+
+## 같은 방식의 일본어 시리즈 10편과 묶음 앱
+
+이 게임과 같은 뼈대로 만든 10편이 `series/`에 있어요. 편마다 APK, 웹 한 파일, 소스, 개발 기록이 있어요. 내려받기 표는 [series/README.md](series/README.md)에 있어요.
+
+**묶음 앱(시제품):** 다섯 편씩 한 앱에 넣고 단계·골드·꾸미기·결말 체험을 붙여 본 통합 앱이에요. 상점은 시험용이라 실제 결제는 없어요.
+
+- [통해 모음집 1 APK](https://github.com/Min90Dev/japanese-for-korean/raw/main/hub/dist/tonghae-hub1.apk): 1 에도 찻집 · 2 요괴 온천 료칸 · 3 대학 추리 동아리 · 4 우주 정거장 · 5 오사카 요리 대결 (웹: https://min90dev.github.io/japanese-for-korean/hub/dist/tonghae-hub1.html)
+- [통해 모음집 2 APK](https://github.com/Min90Dev/japanese-for-korean/raw/main/hub/dist/tonghae-hub2.apk): 6 연예기획사 매니저 · 7 던전 용사 파티 · 8 신들의 신사 · 9 고양이 섬 · 10 철도 여행 (웹: https://min90dev.github.io/japanese-for-korean/hub/dist/tonghae-hub2.html)
+- 자세한 것: [hub/HANDOVER.md](hub/HANDOVER.md)
+
+웹 링크는 이 저장소의 GitHub Pages를 켠 뒤에 열려요.
 
 ## 폴더
 
@@ -46,6 +59,8 @@
 - `jamahou.apk` 안드로이드 앱 (패키지 `net.ssumtong.jamahou`)
 - `source/` 만드는 데 쓴 이야기 글, 코드, 검사 스크립트 (서명 키는 들어 있지 않아요)
 - `licenses/` 글꼴 라이선스
+- `series/` 일본어 시리즈 10편 (편마다 `dist/` APK·HTML, `source/`, 기록·인계 문서)
+- `hub/` 묶음 앱 시제품 두 개 (`dist/` APK·HTML, `source/`)
 
 ## 라이선스
 

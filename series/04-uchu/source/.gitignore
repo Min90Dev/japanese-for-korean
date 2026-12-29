@@ -1,0 +1,9 @@
+build/apk/assets/
+build/apk/gen/
+build/apk/classes/
+build/apk/dexin/
+build/apk/*.class
+build/apk/classes.dex
+build/apk/unsigned.apk
+*.p12
+KEY_PASS.txt

@@ -32,3 +32,13 @@ node tests/full.mjs                # 헤드리스 크롬에서 버튼을 눌러 
 - 일본어 문장은 Claude가 쓴 것으로, 원어민 검수 전입니다.
 - 실제 안드로이드 기기에서는 시험하지 못했습니다(헤드리스 브라우저에서만 검사).
 - 글꼴: Noto Sans JP (SIL Open Font License 1.1, `build/fontsrc/LICENSE`), 게임에 쓰는 글자만 잘라 넣었습니다.
+
+## 1.1 (2026-12-29 KST)
+- 첫 실행 오프닝(약 30초, 7장면) + 안내 요정 마루코짱. 엔진 `src/js/opening.js`, 장면 `src/js/scenes.js`, 요정 `src/js/maruko.js`(원본 /mnt/project-files/maruko/, 바꾸면 다시 복사). 처음 화면 "오프닝 보기"와 읽기 메뉴에서 다시 보기, meta.opSeen으로 한 번만 자동 재생.
+- save()가 진행 상태가 없을 때 저장된 이야기를 null로 덮던 문제 고침(이어하기가 다시 열면 사라졌음, 한국어 세 편).
+- versionCode 2 / 1.1, 같은 서명 키. 깃허브용 index.html은 dist HTML에 PWA 줄을 더한 것.
+
+## 1.2 (2026-12-29 KST)
+- 한국어 고백 결말 수정: `book.js`의 `routeEnd['A,l,hi']`가 `[3, 2]`라서 A 갈림길·높은 호감·한국어 고백인데 일본어 고백 결말(2번)이 절반쯤 나왔음. `[3]`으로 고침. 결말 2번은 일본어 고백으로 그대로 볼 수 있음.
+- 새 검사 `tests/confession.mjs <html>`: 결말 고르기 20만 번으로 고백 대답과 결말 번호가 맞는지 확인(헤드리스 크롬, CHROMIUM_JS·PLAYWRIGHT 환경 변수).
+- versionCode 3 / 1.2, 같은 서명 키, 저장 키·쪽 ID 그대로.

@@ -147,7 +147,7 @@ def arsc_multi(pkg, types):
 if __name__ == '__main__':
     outdir = sys.argv[1]
     PKG = 'net.ssumtong.jamahou'
-    VERSION_CODE, VERSION_NAME = 2, '1.1'
+    VERSION_CODE, VERSION_NAME = 3, '1.2'
     ICON = 0x7f010000
     A = lambda k, v: ('android', k, v)
     TRUE = (T_BOOL, 0xffffffff)

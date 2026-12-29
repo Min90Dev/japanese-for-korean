@@ -1,0 +1,19 @@
+/* 4편 우주도 통해: 짙은 우주색 + 민트·주황 (정거장 계기판) */
+:root{--pink:#ff8a3a;--deep:#0a1a3a;--glow:#3ad0ff}
+html,body{background:#0a1230}
+#title{background:radial-gradient(circle at 50% 15%,#9be7ff,#2a4a9a 50%,#05081a)}
+.logo{text-shadow:0 3px 0 #0a1a3a,0 0 18px #3ad0ff}
+.hero,.big,.field{box-shadow:0 4px 0 #0a1a3a}
+.hero{box-shadow:0 6px 0 #0a1a3a}
+.big.pink{background:#ff8a3a;box-shadow:0 4px 0 #a04a10}
+#reader,#listScr{background:#16203f!important}
+.top{background:#05081aee}
+.chcard{background:linear-gradient(135deg,#3ad0ff,#2a2a7a)}
+.bub .who{color:#1a5aa8}
+.bub.me{background:#e8f6ff;border-color:#1a5aa8}
+.bub.q{outline-color:#ff8a3a}
+.spell{background:linear-gradient(160deg,#05081a,#0a3a4a 60%,#1a6a5a);border-color:#7affc8}
+.spell h3{color:#7affc8!important}
+.endcard{background:linear-gradient(135deg,#ff8a3a,#2a4a9a)}
+.seg button.on{background:#ff8a3a}
+ruby rt{color:#1a5aa8}

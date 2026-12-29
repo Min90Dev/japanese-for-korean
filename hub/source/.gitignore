@@ -1,0 +1,6 @@
+# 서명 키는 저장소에 넣지 않는다 (hub-prototype/keys/ 에 따로 있음)
+*.p12
+KEY_PASS*
+keys/
+../dist/
+node_modules/

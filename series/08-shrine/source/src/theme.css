@@ -1,0 +1,19 @@
+/* 코토노하 신사 색: 주홍 + 흰색 + 연두 (신사·계절 느낌) */
+:root{--pink:#d8402a}
+html,body{background:#2a1a1a}
+#title{background:radial-gradient(circle at 50% 18%,#fff4e8,#f4a0a0 45%,#7a2a2a)}
+.logo{text-shadow:0 3px 0 #8a2a1a,0 0 18px #ffd9b8}
+.hero{box-shadow:0 6px 0 #8a2a1a}
+.big,.field{box-shadow:0 4px 0 #8a2a1a}
+.big.pink{box-shadow:0 4px 0 #8a2010}
+#reader{background:#3a2626}
+.top{background:#2a1414ee}
+.chcard{background:linear-gradient(135deg,#d8402a,#7ab06a)}
+.bub .who{color:#d8402a}
+.bub.me{background:#fff0ea;border-color:#d8402a}
+.bub.q{outline-color:#d8402a}
+.spell{background:linear-gradient(160deg,#5a1a1a,#c84a3a 55%,#e8a84a);border-color:#fff4e8}
+.endcard{background:linear-gradient(135deg,#ffd9b8,#d8402a)}
+.li .num{background:#fff0ea}
+.card h3{color:#8a2a1a}
+.op-title{text-shadow:0 4px 0 #8a2a1a,0 0 24px #fff4e8}

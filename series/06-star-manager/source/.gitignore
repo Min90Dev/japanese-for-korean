@@ -1,0 +1,9 @@
+tests/shots/
+build/apk/assets/
+build/apk/gen/
+build/apk/classes.dex
+node_modules/
+# 서명 키는 source/ 밖(편 폴더의 keys/)에 있고 절대 올리지 않는다
+keys/
+*.p12
+KEY_PASS.txt

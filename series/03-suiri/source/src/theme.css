@@ -1,0 +1,18 @@
+/* 3편 추리는 통해: 남색 + 호박색 (밤의 캠퍼스, 오래된 책) */
+:root{--pink:#e0803a;--deep:#1f2c55;--glow:#ffb35a}
+html,body{background:#1c2340}
+#title{background:radial-gradient(circle at 50% 18%,#ffd9a0,#5a6ab0 55%,#161c38)}
+.logo{text-shadow:0 3px 0 #1f2c55,0 0 18px #ffb35a}
+.hero,.big,.field{box-shadow:0 4px 0 #1f2c55}
+.hero{box-shadow:0 6px 0 #1f2c55}
+.big.pink{background:#e0803a;box-shadow:0 4px 0 #9a4a18}
+#reader,#listScr{background:#2a3152!important}
+.top{background:#161c38ee}
+.chcard{background:linear-gradient(135deg,#e0803a,#3a4a8a)}
+.bub .who{color:#2f4a9a}
+.bub.me{background:#fff1dc;border-color:#c06a2a}
+.bub.q{outline-color:#e0803a}
+.spell{background:linear-gradient(160deg,#161c38,#2f3f7a 60%,#c06a2a)}
+.endcard{background:linear-gradient(135deg,#ffc24a,#3a4a8a)}
+.seg button.on{background:#e0803a}
+ruby rt{color:#2f4a9a}

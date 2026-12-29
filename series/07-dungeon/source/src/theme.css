@@ -1,0 +1,20 @@
+/* 코토바 퀘스트 색: 남색 + 금색 (던전·길드 느낌) */
+:root{--pink:#2f6bd8}
+html,body{background:#141a2e}
+#title{background:radial-gradient(circle at 50% 18%,#ffd36b,#3a5ab0 52%,#101630)}
+.logo{text-shadow:0 3px 0 #1a2a6a,0 0 18px #ffd36b}
+.hero{box-shadow:0 6px 0 #1a2a6a}
+.big,.field{box-shadow:0 4px 0 #1a2a6a}
+.big.pink{box-shadow:0 4px 0 #142060}
+#reader{background:#1e2640}
+.top{background:#101630ee}
+.chcard{background:linear-gradient(135deg,#2f6bd8,#c9a24a)}
+.chcard::before{content:"QUEST";display:block;font-size:.75em;letter-spacing:4px;opacity:.85}
+.bub .who{color:#2f6bd8}
+.bub.me{background:#e1ecff;border-color:#2f6bd8}
+.bub.q{outline-color:#c9a24a}
+.spell{background:linear-gradient(160deg,#101630,#2a3a7a 55%,#8a3a3a);border-color:#ffd36b}
+.endcard{background:linear-gradient(135deg,#ffd36b,#2f6bd8)}
+.li .num{background:#e1ecff}
+.card h3{color:#2a3a7a}
+.op-title{text-shadow:0 4px 0 #1a2a6a,0 0 24px #ffd36b}

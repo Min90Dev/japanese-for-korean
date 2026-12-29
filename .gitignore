@@ -1,3 +1,14 @@
 *.p12
 KEY_PASS*
 keys/
+tests/shots/
+test-shots/
+node_modules/
+build/apk/assets/
+build/apk/gen/
+build/apk/gensrc/
+build/apk/classes/
+build/apk/dexin/
+*.dex
+*.class
+unsigned.apk
