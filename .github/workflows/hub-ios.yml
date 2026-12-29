@@ -33,7 +33,7 @@ jobs:
           name: webkit-screens
           path: hub/ios-app/web-shots
   ios-build:
-    runs-on: macos-26
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +47,9 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: xcodebuild -version
+      - name: 가장 새 Xcode 고르기
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
       - run: node scripts/prepare.mjs ${{ matrix.hub }}
       - run: npx cap add ios --packagemanager SPM
       - name: 앱 아이콘

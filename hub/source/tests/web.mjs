@@ -56,23 +56,31 @@ for (const hub of ['hub1', 'hub2']) {
   for (let i = 0; i < 80 && !(fr() && await fr().evaluate(() => !!window.__G).catch(() => false)); i++) await sleep(100);
   ok(!!fr() && await fr().evaluate(() => !!window.__G), '이야기가 오프라인에서도 열림');
   await sleep(1200); await pg.screenshot({ path: `${SHOTS}/${hub}-${BR}-02-opening.png` });
-  // 읽어주기 다리: 말한 것을 가로채 확인
+  // 읽어주기 다리: 말한 것을 가로채 확인. 일본어 목소리가 있으면 그 목소리로, 목록이 아직 비어 있으면(사파리가 늦게 줄 때) lang만 정해 읽고,
+  // 목록은 왔는데 일본어 목소리가 없으면(검사용 리눅스 WebKit 등) 편이 "읽어주기 없음" 안내를 띄우게 0을 돌려줘야 함.
   const tts = await fr().evaluate(async () => {
-    const said = []; const orig = speechSynthesis.speak.bind(speechSynthesis);
-    speechSynthesis.speak = u => { said.push({ t: u.text, lang: u.lang, rate: u.rate }); };
+    const said = []; const orig = speechSynthesis.speak.bind(speechSynthesis), gv = speechSynthesis.getVoices.bind(speechSynthesis);
+    speechSynthesis.speak = u => { said.push({ t: u.text, lang: u.lang, rate: u.rate, voice: u.voice ? u.voice.lang : null }); };
+    const hasJa = gv().some(v => /^ja/i.test(v.lang)), n = gv().length;
     const st = window.Android && Android.web ? Android.ttsState() : -1;
     if (st === 1) Android.speak('こんにちは', 0.9);
-    await new Promise(r => setTimeout(r, 200)); speechSynthesis.speak = orig;
-    return { web: !!(window.Android && Android.web), st, said };
+    // 목록이 빈 경우 흉내
+    speechSynthesis.getVoices = () => [];
+    const st0 = Android.ttsState(); if (st0 === 1) Android.speak('ありがとう', 1);
+    await new Promise(r => setTimeout(r, 200)); speechSynthesis.speak = orig; speechSynthesis.getVoices = gv; Android.ttsState();
+    return { web: !!(window.Android && Android.web), n, hasJa, st, st0, said };
   });
-  ok(tts.web && tts.st === 1 && tts.said.length === 1 && tts.said[0].lang === 'ja-JP' && Math.abs(tts.said[0].rate - 0.9) < 0.01, '일본어 읽어주기 다리 ' + JSON.stringify(tts));
+  const s1 = tts.said.find(x => x.t === 'こんにちは'), s2 = tts.said.find(x => x.t === 'ありがとう');
+  ok(tts.web && (tts.hasJa || tts.n === 0 ? tts.st === 1 && s1 && s1.lang === 'ja-JP' && Math.abs(s1.rate - 0.9) < 0.01 : tts.st === 0 && !s1), '읽어주기 다리: 목소리 ' + tts.n + '개, 일본어 ' + (tts.hasJa ? '있음' : '없음') + ' → ' + (tts.st === 1 ? '읽음' : '없음 안내'));
+  ok(tts.st0 === 1 && s2 && s2.lang === 'ja-JP', '목소리 목록이 늦게 와도(빈 목록) 일본어로 읽음');
   // 편 안 입력칸이 16px 이상(아이폰이 확대하지 않게)
   await pg.evaluate(() => window.__back()); await sleep(500);
   const fs16 = await fr().evaluate(() => { const i = document.querySelector('input'); return i ? parseFloat(getComputedStyle(i).fontSize) : 99; });
   ok(fs16 >= 16, '편 안 이름 칸 글씨 ' + fs16 + 'px (16 이상이면 확대 안 됨)');
-  // 편의 진짜 🔊 버튼이 다리를 거쳐 일본어로 읽는지
+  // 편의 진짜 🔊 버튼이 다리를 거쳐 일본어로 읽는지 (일본어 목소리가 없는 검사 환경에서는 빈 목록으로 흉내)
   const real = await fr().evaluate(async () => {
     const said = []; speechSynthesis.speak = u => said.push({ t: u.text, lang: u.lang });
+    if (!speechSynthesis.getVoices().some(v => /^ja/i.test(v.lang))) speechSynthesis.getVoices = () => [];
     const q = s => document.querySelector(s); const w = ms => new Promise(r => setTimeout(r, ms));
     if (q('#bNew')) { q('#bNew').click(); await w(400); }
     for (let i = 0; i < 12 && !q('[data-say]'); i++) { const n = q('[data-q="0"]:not([disabled])') || q('[data-s="0"]') || q('[data-b="0"]') || q('#bNext'); if (!n) break; n.click(); await w(250); }
